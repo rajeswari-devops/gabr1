@@ -25,6 +25,12 @@ jobs:
       - name: Deploy
         run: echo "my code is deployed
 
+      - uses: actions/upload-artifact@v7
+        with:
+          name: my-artifact
+          path: |
+            package*.json
+
       - name: Rollback
         if: failure()
         run: echo "rollback is done"
