@@ -10,7 +10,16 @@ on:
 jobs:
   build:
     name: BUILD-JOB
-    runs-on: ubuntu-slim
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      matrix:
+        os:
+          - ubuntu-slim
+          - windows-lated
+        node-version:
+          - 18
+          - 20  
 
     steps:
       - name: Checkout Code
