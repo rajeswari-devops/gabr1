@@ -19,8 +19,6 @@ jobs:
       - name: Install Dependencies
         run: echo "code build is done"
         
-      - name: Test
-        run: echo "code is tested!"
 
       - name: Deploy
         run: echo "my code is deployed
