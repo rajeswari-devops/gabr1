@@ -10,16 +10,7 @@ on:
 jobs:
   build:
     name: BUILD-JOB
-    runs-on: ${{ matrix.os }}
-
-    strategy:
-      matrix:
-        os:
-          - ubuntu-slim
-          - windows-lated
-        node-version:
-          - 18
-          - 20  
+    runs-on: ubuntu-slim
 
     steps:
       - name: Checkout Code
@@ -27,8 +18,16 @@ jobs:
 
       - name: Install Dependencies
         run: echo "code build is done"
-        
-
+  test:
+    runs-on: ubuntu-slim
+    needs: build
+    steps:
+      - name: test job
+        run: echo "test successful'
+  deploy:
+    runs-on: ubuntu-slim
+    needs: test
+    steps:
       - name: Deploy
         run: echo "my code is deployed"
 
