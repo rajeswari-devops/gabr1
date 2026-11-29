@@ -23,7 +23,7 @@ jobs:
     needs: build
     steps:
       - name: test job
-        run: echo "test successful'
+        run: echo "test successful"
   deploy:
     runs-on: ubuntu-slim
     needs: test
